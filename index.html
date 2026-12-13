@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Lengkap KOSTARA — Islamic Boarding House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    if (typeof tailwind !== "undefined") {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: { 50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 800: '#115e59', 900: '#134e4a' },
+              zahir: { dark: '#0f172a', sidebar: '#1e293b' }
+            },
+            fontFamily: { sans: ['Inter', 'sans-serif'] }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .shadow-card { box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06); }
+    @media print {
+      .no-print { display: none !important; }
+      html, body { height: auto !important; overflow: visible !important; background: white !important; }
+      main { overflow: visible !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased h-screen overflow-hidden flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-zahir-dark text-white border-b border-slate-800 z-40 shrink-0 no-print">
+    <div class="px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleNav()" class="md:hidden text-slate-300 hover:text-white p-2 rounded-lg hover:bg-slate-800" aria-label="Buka Menu">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div class="bg-brand-600 text-white p-2 rounded-xl w-10 h-10 flex items-center justify-center shadow shrink-0">
+          <i class="fa-solid fa-book-open-reader text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-base md:text-lg leading-tight">Panduan Lengkap KOSTARA</h1>
+          <p class="text-[11px] text-brand-500 font-medium">Islamic Boarding House · Modul &amp; Buku Panduan Pengguna</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <div class="relative flex-1 sm:w-80">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+          <input id="searchBox" type="text" oninput="filterGuide()" placeholder="Cari panduan (mis. kwitansi, 221, tutup buku, backup)..."
+            class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <button onclick="window.print()" class="bg-brand-600 hover:bg-brand-500 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-print"></i><span class="hidden sm:inline">Cetak</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-1 min-h-0 relative overflow-hidden">
+    <div id="navBackdrop" onclick="toggleNav(false)" class="fixed inset-0 bg-slate-900/50 z-40 hidden md:hidden no-print"></div>
+
+    <!-- Sidebar Navigasi Panduan -->
+    <aside id="guideSidebar" class="fixed md:static inset-y-0 left-0 z-50 md:z-20 w-72 bg-white border-r border-slate-200 flex-shrink-0 overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-200 no-print flex flex-col justify-between">
+      <div class="p-4 space-y-5">
+        <div class="flex items-center justify-between md:hidden pb-2 border-b border-slate-100">
+          <span class="text-xs font-bold uppercase text-slate-400">Daftar Materi</span>
+          <button onclick="toggleNav(false)" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div>
+          <p class="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Daftar Isi Panduan</p>
+          <nav class="space-y-1 text-xs" id="navLinks">
+            <a href="#sec-intro" onclick="pickNav(this)" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl bg-brand-50 text-brand-800 font-semibold">
+              <i class="fa-solid fa-rocket w-4 text-center"></i><span>1. Mulai Cepat &amp; Peta Menu</span>
+            </a>
+            <a href="#sec-daily" onclick="pickNav(this)" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-medium">
+              <i class="fa-solid fa-bolt w-4 text-center text-emerald-600"></i><span>2. Transaksi &amp; Simulasi Jurnal</span>
+            </a>
+            <a href="#sec-rooms" onclick="pickNav(this)" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-medium">
+              <i class="fa-solid fa-bed w-4 text-center text-sky-600"></i><span>3. Kamar, Status, Kwitansi &amp; WA</span>
+            </a>
+            <a href="#sec-edit" onclick="pickNav(this)" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-medium">
+              <i class="fa-solid fa-pen-to-square w-4 text-center text-amber-600"></i><span>4. Edit, Hapus &amp; Audit Trail</span>
+            </a>
+            <a href="#sec-assets" onclick="pickNav(this)" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-medium">
+              <i class="fa-solid fa-boxes-stacked w-4 text-center text-indigo-600"></i><span>5. Aset Tetap &amp; Saldo Awal</span>
+            </a>
+            <a href="#sec-reports" onclick="pickNav(this)" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-medium">
+              <i class="fa-solid fa-file-excel w-4 text-center text-rose-600"></i><span>6. Laporan, Tutup Buku &amp; Excel</span>
+            </a>
+            <a href="#sec-ledger" onclick="pickNav(this)" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-medium">
+              <i class="fa-solid fa-book w-4 text-center text-purple-600"></i><span>7. Buku Besar &amp; Backup (.json)</span>
+            </a>
+            <a href="#sec-coa" onclick="pickNav(this)" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-medium">
+              <i class="fa-solid fa-sitemap w-4 text-center text-teal-600"></i><span>8. Kamus 23 Akun (COA)</span>
+            </a>
+            <a href="#sec-faq" onclick="pickNav(this)" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-medium">
+              <i class="fa-solid fa-wrench w-4 text-center text-slate-500"></i><span>9. Troubleshooting &amp; FAQ</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Checklist Pemula -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-800"><i class="fa-solid fa-list-check mr-1.5 text-brand-600"></i>Checklist Pemula</span>
+            <span id="chkPct" class="text-[11px] font-bold text-brand-700">0/6</span>
+          </div>
+          <div class="space-y-1.5 text-[11px] text-slate-600" id="chkList"></div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-100 bg-slate-50 text-[11px] text-slate-500">
+        Panduan resmi aplikasi <strong>KOSTARA</strong> untuk pengelola <strong>Islamic Boarding House</strong>.
+      </div>
+    </aside>
+
+    <!-- Konten Panduan -->
+    <main class="flex-1 min-w-0 overflow-y-auto p-4 md:p-8 space-y-10" id="guideMain">
+      <div id="emptySearch" class="hidden bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500 text-sm">
+        Tidak ada bagian panduan yang cocok dengan kata kunci tersebut. Coba hapus kata kunci pencarian.
+      </div>
+
+      <!-- 1. MULAI CEPAT -->
+      <section id="sec-intro" class="guide-sec max-w-4xl mx-auto space-y-4">
+        <div class="bg-gradient-to-r from-brand-700 to-teal-600 text-white rounded-2xl p-6 shadow-card">
+          <span class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider">Bab 1 · Pengenalan &amp; Peta Menu</span>
+          <h2 class="text-2xl font-extrabold mt-2">Selamat Datang di KOSTARA</h2>
+          <p class="text-sm text-teal-50 mt-1.5 leading-relaxed">
+            KOSTARA adalah aplikasi pembukuan kos berbasis <em>double-entry</em> yang dirancang khusus untuk <strong>Islamic Boarding House</strong>. Anda cukup mencatat kejadian sehari-hari dengan bahasa sederhana lewat satu tombol utama, sementara jurnal Debit–Kredit, Buku Besar, penyusutan aset, dan 4 laporan keuangan terbentuk otomatis.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center font-bold"><i class="fa-solid fa-plus"></i></div>
+            <h3 class="font-bold text-sm text-slate-800">Satu Pintu Transaksi</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Semua pemasukan sewa, bayar listrik/air, gaji, beli perabot, hingga check-out dicatat lewat tombol hijau <strong>+ Tambah Transaksi</strong> di pojok kanan atas.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center font-bold"><i class="fa-solid fa-calendar-days"></i></div>
+            <h3 class="font-bold text-sm text-slate-800">Filter Periode Global</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Mengatur rentang tanggal di bar atas langsung menyaring Dashboard, Riwayat Transaksi, Laporan Keuangan, Akumulasi Aset Tetap, dan indikator jatuh tempo kamar.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="font-bold text-sm text-slate-800">Anti Salah Input &amp; Offline</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Aplikasi berjalan langsung di browser tanpa login. Dilengkapi peringatan sewa ganda, proteksi utang berlebih, Audit Trail, dan tombol cepat <strong>Backup Data (.json)</strong>.</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card space-y-3">
+          <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-map-signs mr-1.5 text-brand-600"></i>Peta 8 Menu di Sidebar Kiri</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-600">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong>1. Dashboard Eksekutif:</strong> Ringkasan pendapatan, pengeluaran, laba bersih, tingkat okupansi, grafik tren bulanan, dan komposisi beban.</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong>2. Kamar &amp; Penghuni:</strong> Pantau kamar terisi/kosong, jatuh tempo, rekapan penghuni, riwayat keluar, cetak kwitansi, dan kirim pengingat WhatsApp.</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong>3. Riwayat Transaksi:</strong> Daftar seluruh transaksi dengan detail Debit–Kredit yang bisa diklik, tombol edit, hapus sinkron, dan Audit Trail.</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong>4. Laporan Keuangan:</strong> Laba Rugi, Neraca, Neraca Saldo, dan Arus Kas yang siap cetak atau ekspor ke Excel.</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong>5. Aset Tetap &amp; Penyusutan:</strong> Daftar bangunan/peralatan, penyusutan bulanan otomatis, dan jadwal Internet/Sewa Dibayar Dimuka.</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong>6. Buku Besar (Ledger):</strong> Mutasi rinci per akun (misal mutasi Kas <code>111</code> atau Utang Utilitas <code>221</code>) beserta saldo berjalan.</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong>7. Daftar Akun (COA):</strong> 23 akun standar kos beserta pengaturan saldo awal per 01/09/2026.</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong>8. Pengaturan &amp; Backup:</strong> Pengaturan nama kos, Tutup Buku, Ekspor/Restore JSON, dan Reset data demo.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TRANSAKSI HARIAN & SIMULASI -->
+      <section id="sec-daily" class="guide-sec max-w-4xl mx-auto space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Bab 2 · Operasional Harian &amp; Simulasi</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5">5 Alur Transaksi &amp; Contoh Jurnal Otomatis</h2>
+          <p class="text-xs text-slate-500 mt-1">Pilih tab kategori di bawah untuk melihat langkah praktis, simulasi angka riil, dan jurnal akuntansi yang otomatis dibuat sistem:</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+          <div class="flex flex-wrap border-b border-slate-200 bg-slate-50 p-2 gap-1.5" id="flowTabs">
+            <button onclick="showFlow('checkin')" data-f="checkin" class="flow-btn px-3 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white">1. Sewa Bulanan</button>
+            <button onclick="showFlow('daily')" data-f="daily" class="flow-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200">2. Sewa Harian</button>
+            <button onclick="showFlow('expense')" data-f="expense" class="flow-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200">3. Listrik, Air &amp; Gaji</button>
+            <button onclick="showFlow('checkout')" data-f="checkout" class="flow-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200">4. Penghuni Keluar</button>
+            <button onclick="showFlow('asset')" data-f="asset" class="flow-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200">5. Beli Perabot / Aset</button>
+          </div>
+          <div id="flowBody" class="p-6 text-sm text-slate-700 space-y-4"></div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-1.5">
+          <div class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-shield-cat"></i> Peringatan Anti Salah Input (Otomatis Muncul di Layar)</div>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Sewa Ganda:</strong> Jika kamar sudah tercatat membayar sewa di bulan yang sama, sistem memberi peringatan kuning agar tidak dobel catat.</li>
+            <li><strong>Kamar Ditempati Orang Lain:</strong> Jika nama penghuni berbeda dengan penghuni aktif saat ini, sistem mengingatkan untuk mencatat <em>Check-Out</em> penghuni lama terlebih dahulu.</li>
+            <li><strong>Batas Utang Utilitas (221):</strong> Saat memilih <em>Bayar Utang Listrik / Air</em>, sistem menampilkan sisa saldo utang <code>221</code> dan menolak jika nominal pembayaran melebihi utang yang tercatat.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. KAMAR, KWITANSI & WA -->
+      <section id="sec-rooms" class="guide-sec max-w-4xl mx-auto space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Bab 3 · Pemantauan Kamar</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5">Kamar &amp; Penghuni, Arti Warna Kartu, Kwitansi, dan WhatsApp</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card space-y-4 text-xs text-slate-600 leading-relaxed">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+              <div class="font-bold text-emerald-900 text-xs"><i class="fa-solid fa-circle-check mr-1"></i>Kartu Hijau / Normal (Terisi)</div>
+              <p>Kamar sedang ditempati dan tanggal jatuh temponya masih aman (belum melewati tanggal akhir filter periode).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+              <div class="font-bold text-amber-900 text-xs"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Kartu Kuning (Jatuh Tempo)</div>
+              <p>Bertuliskan <strong>Waktunya Perpanjang / Check-Out</strong> karena tanggal jatuh tempo sudah lewat dibanding tanggal akhir filter (atau hari ini jika filter "Semua Periode").</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-100 border border-slate-200 space-y-1">
+              <div class="font-bold text-slate-800 text-xs"><i class="fa-solid fa-door-open mr-1"></i>Kartu Abu-Abu (Kosong)</div>
+              <p>Kamar siap diisi penghuni baru. Untuk mengisi, langsung klik <strong>+ Tambah Transaksi</strong> &rarr; Sewa Kamar.</p>
+            </div>
+          </div>
+
+          <ul class="space-y-2 list-disc pl-5 text-slate-700">
+            <li><strong>Cetak Kwitansi (<i class="fa-solid fa-receipt text-slate-500"></i> Kwitansi):</strong> Klik tombol Kwitansi di kartu kamar untuk melihat bukti pembayaran terakhir, lalu klik <strong>Cetak Kwitansi</strong>. Mode cetak otomatis mengisolasi kartu kwitansi saja sehingga bersih tanpa menu sidebar.</li>
+            <li><strong>Pengingat WhatsApp (<i class="fa-brands fa-whatsapp text-green-600"></i>):</strong> Membuka WhatsApp Web/Aplikasi dengan draf pesan tagihan otomatis berisi nama penghuni, nomor kamar, dan tanggal jatuh tempo.</li>
+            <li><strong>Riwayat Kamar (<i class="fa-solid fa-clock-rotate-left text-indigo-600"></i>):</strong> Menampilkan daftar semua penghuni yang pernah menempati kamar tersebut dan riwayat pembayarannya.</li>
+            <li><strong>Rekapan &amp; Riwayat Keluar (Bisa Buka-Tutup):</strong> Klik judul panel <strong>Rekapan Penghuni Kamar Aktif</strong> atau <strong>Riwayat Penghuni Keluar</strong> untuk membuka atau menyembunyikan tabelnya.</li>
+            <li><strong>Menambah Kamar Baru:</strong> Klik <strong>+ Tambah Kamar Baru</strong>, isi nomor/nama kamar, pilih tipe <strong>Reguler</strong> atau <strong>Premium</strong> (tanpa patokan harga kaku di dropdown agar fleksibel jika tarif berubah), lalu isi harga sewanya.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. EDIT, HAPUS & AUDIT TRAIL -->
+      <section id="sec-edit" class="guide-sec max-w-4xl mx-auto space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Bab 4 · Koreksi &amp; Pengawasan</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5">Riwayat Transaksi, Edit, Hapus Sinkron, dan Audit Trail</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card space-y-4 text-xs text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="font-bold text-sky-900 text-sm mb-1"><i class="fa-solid fa-hand-pointer mr-1.5"></i>Klik Baris Transaksi untuk Melihat Rincian Jurnal</div>
+            <p class="text-sky-800">Agar tabel tidak penuh sesak, setiap transaksi tampil ringkas dalam 4 kolom (Tanggal, Ref, Keterangan, Nominal). Klik baris mana saja untuk membuka rincian akun <strong>Debit &amp; Kredit</strong>-nya.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+              <div class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-pen text-sky-600 mr-1.5"></i>Cara Edit Transaksi yang Salah</div>
+              <ol class="list-decimal pl-4 space-y-1 text-slate-600">
+                <li>Klik ikon pensil (<i class="fa-solid fa-pen text-sky-600"></i>) di baris transaksi (berlaku juga untuk <strong>sewa kamar bulanan</strong> dan jurnal umum).</li>
+                <li>Ubah tanggal, nominal, atau durasi bulan sewa sesuai yang benar.</li>
+                <li>Isi <strong>Alasan Perubahan</strong> (wajib) lalu simpan.</li>
+                <li>Jadwal pengakuan pendapatan bulanan (<em>prorata</em>) dan tanggal jatuh tempo kamar ikut diperbarui otomatis.</li>
+              </ol>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+              <div class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-trash text-rose-500 mr-1.5"></i>Cara Hapus Transaksi (Sinkron ke Kamar)</div>
+              <ol class="list-decimal pl-4 space-y-1 text-slate-600">
+                <li>Klik ikon tempat sampah (<i class="fa-solid fa-trash text-rose-500"></i>) pada transaksi yang batal/salah input.</li>
+                <li>Centang opsi sinkronisasi kamar dan isi <strong>Alasan Hapus</strong>.</li>
+                <li>Status kamar, tanggal jatuh tempo, jadwal dimuka, dan riwayat keluar (jika menghapus check-out) otomatis kembali ke kondisi sebelumnya.</li>
+                <li>Jejak hapus/edit tersimpan permanen di panel <strong>Audit Trail</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ASET TETAP & SALDO AWAL -->
+      <section id="sec-assets" class="guide-sec max-w-4xl mx-auto space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Bab 5 · Aset &amp; Saldo Awal</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5">Mengelola Aset Tetap dan Saldo Awal Dibayar Dimuka</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card space-y-5 text-xs text-slate-700 leading-relaxed">
+          <div class="space-y-2">
+            <h3 class="font-bold text-sm text-slate-900">A. Input Aset Tetap Lama (Sudah Dimiliki Sebelum Pakai KOSTARA)</h3>
+            <p class="text-slate-600">Contoh: Bangunan Kos senilai Rp 791.000.000 atau Peralatan Rp 109.000.000 yang sudah memiliki akumulasi penyusutan sebelumnya per 01/09/2026.</p>
+            <ol class="list-decimal pl-5 space-y-1">
+              <li>Pastikan nilai perolehan (<code>141</code> / <code>151</code>) dan akumulasi penyusutan awal (<code>142</code> / <code>152</code>) sudah benar di menu <strong>Daftar Akun (COA)</strong>.</li>
+              <li>Masuk ke menu <strong>Aset Tetap &amp; Penyusutan</strong> &rarr; klik <strong>+ Tambah Aset Tetap</strong>.</li>
+              <li><strong>Hilangkan centang</strong> pada <em>"Buat / perbarui jurnal pembelian otomatis"</em> agar Kas <code>111</code> tidak terpotong lagi.</li>
+              <li>Isi kotak <strong>Akumulasi Penyusutan Awal (Rp)</strong> sesuai penyusutan sebelum September 2026, lalu isi <strong>Mulai posting jurnal dari bulan</strong> (misal <code>2026-09</code>).</li>
+            </ol>
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900">
+              <strong>Catatan Filter Tanggal:</strong> Angka <em>Akumulasi</em>, <em>Nilai Buku</em>, dan <em>Penyusutan</em> pada tabel Aset Tetap selalu mengikuti tanggal akhir filter periode di bar atas.
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-slate-100">
+            <h3 class="font-bold text-sm text-slate-900">B. Input Jadwal Saldo Awal Internet / Sewa Dibayar Dimuka (Akun 131)</h3>
+            <p class="text-slate-600">Jika di neraca awal ada sisa saldo paket internet tahunan pada akun <code>131</code> (misalnya sisa 4 bulan Sep–Des 2026 senilai Rp 685.333 dari paket Rp 2.056.000/tahun):</p>
+            <ol class="list-decimal pl-5 space-y-1">
+              <li>Buka menu <strong>Aset Tetap &amp; Penyusutan</strong>, gulir ke kotak <strong>Sewa &amp; Internet Dibayar Dimuka</strong>.</li>
+              <li>Klik tombol <strong>+ Tambah Jadwal Saldo Awal</strong>.</li>
+              <li>Isi keterangan paket, tanggal mulai sisa periode (<code>2026-09-01</code>), sisa durasi (<code>4</code> bulan), dan sisa nominal (<code>685333</code>).</li>
+              <li>Sistem akan otomatis menjurnal <strong>Debit 512 Beban Internet / Kredit 131 Internet Dibayar di Muka</strong> secara proporsional tiap bulan tanpa memotong Kas lagi.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LAPORAN, TUTUP BUKU & EKSPOR EXCEL -->
+      <section id="sec-reports" class="guide-sec max-w-4xl mx-auto space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Bab 6 · Pelaporan &amp; Tutup Buku</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5">4 Laporan Keuangan, Tutup Buku, dan Ekspor Excel (.xlsx)</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card space-y-4 text-xs text-slate-700 leading-relaxed">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="font-bold text-slate-800">1. Laba Rugi</div><p class="text-[11px] text-slate-500 mt-1">Pendapatan (<code>4xx</code>) dikurangi Beban (<code>5xx</code>) pada periode terpilih.</p></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="font-bold text-slate-800">2. Neraca</div><p class="text-[11px] text-slate-500 mt-1">Posisi Aset = Kewajiban + Ekuitas beserta indikator keseimbangan.</p></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="font-bold text-slate-800">3. Neraca Saldo</div><p class="text-[11px] text-slate-500 mt-1">Ringkasan saldo Debit &amp; Kredit seluruh 23 akun COA.</p></div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="font-bold text-slate-800">4. Arus Kas</div><p class="text-[11px] text-slate-500 mt-1">Arus kas Operasional, Investasi, Pendanaan &amp; saldo akhir kas.</p></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-file-excel text-emerald-600 mr-1.5"></i>Ekspor Excel (.xlsx) 8 Sheet</div>
+              <p class="text-slate-600">Klik tombol <strong>Ekspor Data</strong> di pojok kanan atas Laporan Keuangan &rarr; pilih <strong>Semua Data Lengkap (.xlsx)</strong>. File Excel otomatis berisi 8 <em>sheet</em> rapi: Laba Rugi, Neraca, Neraca Saldo 6 Kolom, Arus Kas, Jurnal Umum, Daftar Kamar, Aset Tetap, dan Daftar Akun.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 space-y-1.5">
+              <div class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-lock text-rose-600 mr-1.5"></i>Fungsi Tutup Buku</div>
+              <p class="text-slate-600">Dipakai di akhir periode/akhir tahun. Sistem membuat jurnal penutup untuk memindahkan laba bersih ke <strong>331 Saldo Laba</strong> dan mengunci tanggal periode agar transaksi lama tidak terubah tidak sengaja. Jika perlu koreksi darurat, kunci periode bisa dibuka kembali di menu Pengaturan.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. BUKU BESAR & BACKUP -->
+      <section id="sec-ledger" class="guide-sec max-w-4xl mx-auto space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Bab 7 · Pemeriksaan &amp; Keamanan Data</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5">Buku Besar (Ledger) dan Backup / Restore (.json)</h2>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-700 leading-relaxed">
+          <div class="space-y-2">
+            <h3 class="font-bold text-sm text-slate-900"><i class="fa-solid fa-book text-purple-600 mr-1.5"></i>Cara Memeriksa Buku Besar</h3>
+            <p class="text-slate-600">Gunakan menu <strong>Buku Besar (Ledger)</strong> saat ingin menelusuri keluar-masuknya satu akun tertentu saja.</p>
+            <ol class="list-decimal pl-4 space-y-1 text-slate-600">
+              <li>Pilih kode akun di dropdown (misal <code>111 - Kas &amp; Setara Kas</code> atau <code>221 - Utang Utilitas</code>).</li>
+              <li>Lihat baris <strong>Saldo Awal</strong> di paling atas, diikuti seluruh mutasi Debit/Kredit dan <strong>Saldo Berjalan</strong> per tanggal.</li>
+              <li>Cocok untuk mencocokkan saldo kas aplikasi dengan mutasi rekening bank atau uang tunai di laci.</li>
+            </ol>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-bold text-sm text-slate-900"><i class="fa-solid fa-cloud-arrow-down text-emerald-600 mr-1.5"></i>Prosedur Backup &amp; Restore (.json)</h3>
+            <p class="text-slate-600">Karena data tersimpan di browser perangkat masing-masing (<em>localStorage</em>), lakukan backup minimal seminggu sekali.</p>
+            <ol class="list-decimal pl-4 space-y-1 text-slate-600">
+              <li><strong>Backup:</strong> Klik tombol hijau <strong>Backup Data (.json)</strong> di bagian bawah sidebar kiri untuk mengunduh file cadangan.</li>
+              <li><strong>Pindah Perangkat / Restore:</strong> Buka KOSTARA di perangkat baru &rarr; masuk menu <strong>Pengaturan &amp; Backup</strong> &rarr; pilih file <code>.json</code> cadangan di bagian <strong>Restore Backup JSON</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. KAMUS 23 AKUN (COA) -->
+      <section id="sec-coa" class="guide-sec max-w-4xl mx-auto space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Bab 8 · Referensi Akuntansi</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">Kamus Lengkap 23 Akun (Chart of Accounts)</h2>
+          </div>
+          <select id="coaFilter" onchange="renderCoaTable()" class="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="all">Semua Kategori (23 Akun)</option>
+            <option value="Asset">Aset (1xx)</option>
+            <option value="Liability">Kewajiban / Utang (2xx)</option>
+            <option value="Equity">Ekuitas / Modal (3xx)</option>
+            <option value="Revenue">Pendapatan (4xx)</option>
+            <option value="Expense">Beban (5xx)</option>
+          </select>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                <tr>
+                  <th class="px-4 py-3">Kode</th>
+                  <th class="px-4 py-3">Nama Akun</th>
+                  <th class="px-4 py-3">Kategori</th>
+                  <th class="px-4 py-3">Normal</th>
+                  <th class="px-4 py-3">Kegunaan Praktis di KOSTARA</th>
+                </tr>
+              </thead>
+              <tbody id="coaBody" class="divide-y divide-slate-100 text-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. TROUBLESHOOTING & FAQ -->
+      <section id="sec-faq" class="guide-sec max-w-4xl mx-auto space-y-4 pb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Bab 9 · Troubleshooting &amp; FAQ</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5">Mengatasi Masalah Umum &amp; Tanya Jawab</h2>
+        </div>
+        <div class="space-y-2.5" id="faqList"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    function toggleNav(force) {
+      const sb = $('guideSidebar'), bd = $('navBackdrop');
+      const show = force !== undefined ? force : sb.classList.contains('-translate-x-full');
+      sb.classList.toggle('-translate-x-full', !show);
+      bd.classList.toggle('hidden', !show);
+    }
+    function pickNav(el) {
+      document.querySelectorAll('.nav-item').forEach(a => {
+        a.className = 'nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-medium';
+      });
+      el.className = 'nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl bg-brand-50 text-brand-800 font-semibold';
+      toggleNav(false);
+    }
+
+    // Checklist Pemula
+    const CHK_KEY = 'kostara_guide_chk_v1';
+    const chkItems = [
+      { id: 'c1', text: 'Periksa Saldo Awal di Daftar Akun (COA)' },
+      { id: 'c2', text: 'Cek status Kamar Reguler & Premium' },
+      { id: 'c3', text: 'Simulasikan 1 transaksi di + Tambah Transaksi' },
+      { id: 'c4', text: 'Coba klik baris jurnal & tes cetak Kwitansi' },
+      { id: 'c5', text: 'Cek 4 tab Laporan & Ekspor Excel (.xlsx)' },
+      { id: 'c6', text: 'Unduh Backup Data (.json) untuk arsip aman' }
+    ];
+    let chkState = (() => { try { return JSON.parse(localStorage.getItem(CHK_KEY) || '{}'); } catch (e) { return {}; } })();
+    function renderChecklist() {
+      const done = chkItems.filter(x => chkState[x.id]).length;
+      $('chkPct').textContent = `${done}/${chkItems.length}`;
+      $('chkList').innerHTML = chkItems.map(x => `
+        <label class="flex items-start gap-2 cursor-pointer select-none">
+          <input type="checkbox" ${chkState[x.id] ? 'checked' : ''} onchange="togChk('${x.id}')" class="mt-0.5 accent-teal-600 rounded" />
+          <span class="${chkState[x.id] ? 'line-through text-slate-400' : ''}">${x.text}</span>
+        </label>`).join('');
+    }
+    function togChk(id) {
+      chkState[id] = !chkState[id];
+      try { localStorage.setItem(CHK_KEY, JSON.stringify(chkState)); } catch (e) {}
+      renderChecklist();
+    }
+
+    // Tab Alur Transaksi Harian + Simulasi Angka & Jurnal
+    const FLOWS = {
+      checkin: {
+        title: '1. Sewa Kamar Bulanan / Penghuni Baru',
+        steps: [
+          'Klik <strong>+ Tambah Transaksi</strong> &rarr; pilih <strong>Sewa Kamar Reguler</strong> atau <strong>Sewa Kamar Premium</strong>.',
+          'Pilih kamar, ketik nama penghuni, nomor WhatsApp, tanggal bayar, dan durasi <strong>Bulan</strong> (misal <code>4</code> bulan).',
+          'Centang <em>"Sekalian tandai kamar Terisi &amp; perbarui tgl tagih"</em>, lalu klik <strong>Simpan Transaksi</strong>.'
+        ],
+        example: 'Contoh: Rofiq membayar sewa Kamar 06 (Reguler) untuk 4 bulan (06/09/2026 – 06/01/2027) sebesar <strong>Rp 4.000.000</strong> tunai.',
+        journals: [
+          ['Saat terima uang (06/09/2026)', 'Debit <code>111 Kas &amp; Setara Kas</code> Rp 4.000.000', 'Kredit <code>231 Pendapatan Diterima Dimuka</code> Rp 4.000.000'],
+          ['Pengakuan otomatis tiap bulan (prorata harian)', 'Debit <code>231 Pendapatan Diterima Dimuka</code>', 'Kredit <code>411 Pendapatan Kamar Reguler</code>']
+        ]
+      },
+      daily: {
+        title: '2. Sewa Kamar Harian (Tamu Menginap Per Hari)',
+        steps: [
+          'Klik <strong>+ Tambah Transaksi</strong> &rarr; pilih <strong>Sewa Kamar Reguler / Premium</strong>.',
+          'Ubah kolom <strong>Satuan</strong> dari <em>Bulan</em> menjadi <strong>Hari (Harian)</strong>.',
+          'Masukkan jumlah hari dan tarif harian yang disepakati, lalu simpan.'
+        ],
+        example: 'Contoh: Tamu menginap 2 hari di Kamar Premium dengan tarif total <strong>Rp 250.000</strong>.',
+        journals: [
+          ['Langsung diakui di tanggal bayar', 'Debit <code>111 Kas &amp; Setara Kas</code> Rp 250.000', 'Kredit <code>412 Pendapatan Kamar Premium</code> Rp 250.000']
+        ]
+      },
+      expense: {
+        title: '3. Listrik, Air, Gaji, atau Perbaikan Kos',
+        steps: [
+          '<strong>Bayar langsung bulan berjalan:</strong> Pilih <em>Bayar Listrik / Air (Langsung)</em>, <em>Bayar Gaji Karyawan</em>, atau <em>Biaya Perbaikan Kos</em>.',
+          '<strong>Tagihan datang tapi belum dibayar:</strong> Pilih <em>Catat Tagihan Listrik/Air Belum Dibayar</em> (masuk ke Utang Utilitas <code>221</code>).',
+          '<strong>Melunasi utang bulan lalu:</strong> Pilih <em>Bayar Utang Listrik / Air</em> (sistem otomatis mengecek agar tidak melebihi saldo utang <code>221</code>).'
+        ],
+        example: 'Contoh: Melunasi utang listrik bulan lalu sebesar <strong>Rp 581.424</strong> dari Kas.',
+        journals: [
+          ['Saat melunasi utang listrik lalu', 'Debit <code>221 Utang Utilitas</code> Rp 581.424', 'Kredit <code>111 Kas &amp; Setara Kas</code> Rp 581.424'],
+          ['Jika bayar listrik langsung bulan ini', 'Debit <code>511 Beban Utilitas</code>', 'Kredit <code>111 Kas &amp; Setara Kas</code>']
+        ]
+      },
+      checkout: {
+        title: '4. Penghuni Keluar (Check-Out)',
+        steps: [
+          'Klik <strong>+ Tambah Transaksi</strong> &rarr; pilih <strong>Penghuni Keluar (Check-Out)</strong>.',
+          'Pilih kamar yang keluar dan tanggal check-out.',
+          'Jika penghuni punya titipan deposit, isi <strong>Deposit Dikembalikan</strong> (selisih potongan kerusakan otomatis masuk Pendapatan Lain-lain <code>413</code>).'
+        ],
+        example: 'Contoh: Penghuni keluar dengan deposit Rp 500.000, dikembalikan Rp 400.000 (Rp 100.000 dipotong untuk cat dinding).',
+        journals: [
+          ['Penyelesaian deposit saat check-out', 'Debit <code>222 Utang Deposit Penghuni</code> Rp 500.000', 'Kredit <code>111 Kas</code> Rp 400.000 &amp; <code>413 Pendapatan Lain-lain</code> Rp 100.000']
+        ]
+      },
+      asset: {
+        title: '5. Beli Perabot / Peralatan Kos Baru',
+        steps: [
+          'Klik <strong>+ Tambah Transaksi</strong> &rarr; pilih <strong>Beli Peralatan / Aset Kos</strong>.',
+          'Isi nama barang (misal <em>AC Split Kamar 07</em>), perkiraan umur pakai (tahun), tanggal beli, harga beli, dan sumber pembayaran.',
+          'Aset otomatis masuk ke menu <strong>Aset Tetap</strong> lengkap dengan perhitungan penyusutan bulanan.'
+        ],
+        example: 'Contoh: Beli AC Split Rp 3.600.000 tunai dengan umur pakai 5 tahun (60 bulan, penyusutan Rp 60.000/bulan).',
+        journals: [
+          ['Saat pembelian aset baru', 'Debit <code>141 Peralatan &amp; Perabot Kos</code> Rp 3.600.000', 'Kredit <code>111 Kas &amp; Setara Kas</code> Rp 3.600.000'],
+          ['Penyusutan otomatis tiap akhir bulan', 'Debit <code>516 Beban Penyusutan</code> Rp 60.000', 'Kredit <code>142 Akumulasi Penyusutan - Peralatan</code> Rp 60.000']
+        ]
+      }
+    };
+
+    function showFlow(k) {
+      document.querySelectorAll('.flow-btn').forEach(b => {
+        const on = b.dataset.f === k;
+        b.className = 'flow-btn px-3 py-2 rounded-xl text-xs font-semibold transition ' + (on ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-slate-200');
+      });
+      const d = FLOWS[k];
+      $('flowBody').innerHTML = `
+        <h3 class="font-bold text-base text-slate-900">${d.title}</h3>
+        <ol class="list-decimal pl-5 space-y-1.5 text-xs text-slate-700 leading-relaxed">${d.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs">
+          <div class="font-bold text-slate-800"><i class="fa-solid fa-calculator text-brand-600 mr-1.5"></i>Simulasi Angka &amp; Jurnal Otomatis</div>
+          <p class="text-slate-600">${d.example}</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead><tr class="border-b border-slate-200 text-slate-500"><th class="py-1.5 pr-3">Momen</th><th class="py-1.5 pr-3">Debit</th><th class="py-1.5">Kredit</th></tr></thead>
+              <tbody class="divide-y divide-slate-200/70">
+                ${d.journals.map(j => `<tr><td class="py-1.5 pr-3 font-medium text-slate-700">${j[0]}</td><td class="py-1.5 pr-3 text-emerald-700">${j[1]}</td><td class="py-1.5 text-rose-700">${j[2]}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    // Kamus 23 Akun COA
+    const COA_DATA = [
+      ['111','Kas & Setara Kas','Asset','Debit','Uang tunai & rekening bank utama untuk terima sewa dan bayar biaya.'],
+      ['121','Piutang Usaha','Asset','Debit','Tagihan sewa kamar yang sudah dicatat namun belum dibayar penghuni.'],
+      ['131','Internet Dibayar di Muka','Asset','Debit','Saldo paket internet tahunan yang diakui sebagai beban tiap bulan.'],
+      ['141','Peralatan & Perabot Kos','Asset','Debit','Nilai perolehan AC, kasur, lemari, meja, dan perlengkapan kos.'],
+      ['142','Akumulasi Penyusutan - Peralatan','Asset','Kredit','Akumulasi penyusutan nilai peralatan (mengurangi nilai buku 141).'],
+      ['151','Bangunan','Asset','Debit','Nilai perolehan bangunan fisik Islamic Boarding House.'],
+      ['152','Akumulasi Penyusutan - Bangunan','Asset','Kredit','Akumulasi penyusutan nilai bangunan (mengurangi nilai buku 151).'],
+      ['211','Utang Usaha','Liability','Kredit','Utang pembelian barang/jasa ke pemasok secara kredit.'],
+      ['221','Utang Utilitas','Liability','Kredit','Tagihan listrik/air yang sudah jatuh tempo tapi belum dibayar.'],
+      ['222','Utang Deposit Penghuni','Liability','Kredit','Uang jaminan titipan penghuni yang wajib dikembalikan saat keluar.'],
+      ['231','Pendapatan Diterima Dimuka','Liability','Kredit','Sewa kamar dibayar di muka beberapa bulan sebelum diakui tiap bulan.'],
+      ['311','Modal Pemilik','Equity','Kredit','Setoran modal awal pemilik kos ke dalam usaha.'],
+      ['321','Prive','Equity','Debit','Penarikan dana kas oleh pemilik untuk keperluan pribadi.'],
+      ['331','Saldo Laba','Equity','Kredit','Akumulasi laba ditahan dan hasil penutupan Laba Rugi akhir periode.'],
+      ['411','Pendapatan Kamar Reguler','Revenue','Kredit','Pendapatan sewa kamar tipe Reguler yang telah diakui pada periode berjalan.'],
+      ['412','Pendapatan Kamar Premium','Revenue','Kredit','Pendapatan sewa kamar tipe Premium yang telah diakui pada periode berjalan.'],
+      ['413','Pendapatan Lain-lain','Revenue','Kredit','Pemasukan tambahan, misalnya potongan deposit atau denda kerusakan.'],
+      ['421','Diskon Pendapatan','Revenue','Debit','Potongan harga sewa yang diberikan kepada penghuni (mengurangi pendapatan).'],
+      ['511','Beban Utilitas','Expense','Debit','Biaya listrik, air PDAM/sumur, dan kebersihan bulanan.'],
+      ['512','Beban Internet','Expense','Debit','Biaya layanan Wi-Fi/internet bulanan (termasuk pengakuan dari akun 131).'],
+      ['513','Beban Perbaikan','Expense','Debit','Biaya servis AC, perbaikan keran, cat kamar, dan pemeliharaan rutin.'],
+      ['515','Beban Gaji','Expense','Debit','Gaji penjaga kos, petugas kebersihan, atau pengelola harian.'],
+      ['516','Beban Penyusutan','Expense','Debit','Beban penyusutan bulanan otomatis atas Bangunan (151) dan Peralatan (141).']
+    ];
+    function renderCoaTable() {
+      const f = $('coaFilter').value;
+      const rows = f === 'all' ? COA_DATA : COA_DATA.filter(r => r[2] === f);
+      $('coaBody').innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 font-mono font-bold text-brand-700">${r[0]}</td>
+          <td class="px-4 py-2.5 font-semibold text-slate-800">${r[1]}</td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">${r[2]}</span></td>
+          <td class="px-4 py-2.5 font-medium ${r[3]==='Debit'?'text-emerald-700':'text-rose-700'}">${r[3]}</td>
+          <td class="px-4 py-2.5 text-slate-600">${r[4]}</td>
+        </tr>`).join('');
+    }
+
+    // Troubleshooting & FAQ
+    const FAQS = [
+      { q: 'Kenapa semua kamar tidak berwarna kuning lagi saat filter diubah ke September 2026?', a: 'Karena penanda kuning jatuh tempo mengikuti tanggal akhir filter periode yang aktif. Jika filter diset 01/09/2026 – 30/09/2026, kamar yang jatuh temponya bulan Oktober tidak ditandai kuning.' },
+      { q: 'Kenapa angka Akumulasi Penyusutan aset berubah saat saya mengganti tanggal filter?', a: 'Memang dirancang demikian agar nilai aset di menu Aset Tetap dan di Neraca selalu konsisten mengikuti tanggal akhir filter periode yang Anda pilih.' },
+      { q: 'Saya salah input nominal atau tanggal pembayaran sewa kamar, bagaimana memperbaikinya?', a: 'Buka Riwayat Transaksi, klik ikon pensil pada transaksi tersebut, perbaiki tanggal/nominal/durasi, lalu isi Alasan Perubahan. Sistem otomatis menghitung ulang prorata bulanan dan tanggal jatuh tempo kamar.' },
+      { q: 'Transaksi sudah dihapus, kenapa status kamar atau riwayat keluar belum berubah?', a: 'Pastikan saat menghapus transaksi Anda mencentang kotak sinkronisasi kamar dan mengisi alasan hapus. Fitur ini otomatis mengembalikan status kamar, tanggal jatuh tempo, dan menghapus entri check-out terkait.' },
+      { q: 'Apa bedanya "Bayar Listrik/Air (Langsung)" dengan "Bayar Utang Listrik/Air"?', a: 'Gunakan "Bayar Listrik/Air (Langsung)" untuk tagihan bulan berjalan. Gunakan "Bayar Utang Listrik/Air" khusus untuk melunasi tagihan bulan lalu yang dulu dicatat ke Utang Utilitas (221).' },
+      { q: 'Bagaimana jika ingin memindahkan data dari laptop ke HP atau mencegah data hilang?', a: 'Klik Backup Data (.json) di sidebar kiri bawah secara rutin. Untuk memulihkan di perangkat lain, buka Pengaturan & Backup &rarr; Restore Backup JSON.' }
+    ];
+    function renderFaqs() {
+      $('faqList').innerHTML = FAQS.map((f, i) => `
+        <div class="bg-white border border-slate-200/80 rounded-2xl shadow-card overflow-hidden">
+          <button onclick="togFaq(${i})" class="w-full p-4 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+            <span class="font-bold text-xs sm:text-sm text-slate-800">${f.q}</span>
+            <i id="faqIco${i}" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+          </button>
+          <div id="faqAns${i}" class="hidden px-4 pb-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">${f.a}</div>
+        </div>`).join('');
+    }
+    function togFaq(i) {
+      const el = $('faqAns' + i), ico = $('faqIco' + i);
+      const open = el.classList.contains('hidden');
+      el.classList.toggle('hidden', !open);
+      ico.classList.toggle('rotate-180', open);
+    }
+
+    // Pencarian Real-time
+    function filterGuide() {
+      const q = $('searchBox').value.trim().toLowerCase();
+      let vis = 0;
+      document.querySelectorAll('.guide-sec').forEach(sec => {
+        const show = !q || sec.textContent.toLowerCase().includes(q);
+        sec.classList.toggle('hidden', !show);
+        if (show) vis++;
+      });
+      $('emptySearch').classList.toggle('hidden', vis > 0);
+    }
+
+    window.onload = () => { renderChecklist(); showFlow('checkin'); renderCoaTable(); renderFaqs(); };
+  </script>
+</body>
+</html>
